@@ -5,7 +5,7 @@ services:
     cap_add:
       - NET_ADMIN
     volumes:
-      - ./app/db/gluetun:/gluetun
+      - ../../app/db/gluetun:/gluetun
     devices:
       - /dev/net/tun:/dev/net/tun
     environment:
@@ -36,7 +36,7 @@ services:
       - PGID=999
       - TZ=Europe/Berlin
     volumes:
-      - ./app/db/prowlarr:/config
+      - ../../app/db/prowlarr:/config
     network_mode: "service:gluetun"
     restart: unless-stopped
     depends_on:
@@ -49,11 +49,11 @@ services:
       - PUID=999
       - PGID=999
     volumes:
-      - ./app/db/sonarr/config:/config
-      - ./app/db/sonarr/custom-cont-init.d:/custom-cont-init.d
-      - ./app/db/sonarr/custom-services.d:/custom-services.d
-      - ./data:/data:ro
-      - ./app/download:/download
+      - ../../app/db/sonarr/config:/config
+      - ../../app/db/sonarr/custom-cont-init.d:/custom-cont-init.d
+      - ../../app/db/sonarr/custom-services.d:/custom-services.d
+      - ../../data:/data:ro
+      - ../../app/download:/download
     ports:
       - 8989:8989
     restart: unless-stopped
@@ -65,9 +65,9 @@ services:
   #     - PUID=999
   #     - PGID=999
   #   volumes:
-  #     - ./app/db/sonarr4k/config:/config
-  #     - ./data:/data
-  #     - ./app/download:/download
+  #     - ../../app/db/sonarr4k/config:/config
+  #     - ../../data:/data
+  #     - ../../app/download:/download
   #   ports:
   #     - 9090:9090
   #   restart: unless-stopped
@@ -79,11 +79,11 @@ services:
       - PUID=999
       - PGID=999
     volumes:
-      - ./app/db/radarr/config:/config
-      - ./app/db/radarr/custom-cont-init.d:/custom-cont-init.d
-      - ./app/db/radarr/custom-services.d:/custom-services.d
-      - ./data:/data:ro
-      - ./app/download:/download
+      - ../../app/db/radarr/config:/config
+      - ../../app/db/radarr/custom-cont-init.d:/custom-cont-init.d
+      - ../../app/db/radarr/custom-services.d:/custom-services.d
+      - ../../data:/data:ro
+      - ../../app/download:/download
     ports:
       - 7878:7878
     restart: unless-stopped
@@ -95,9 +95,9 @@ services:
   #     - PUID=999
   #     - PGID=999
   #   volumes:
-  #     - ./app/db/radarr4k/config:/config
-  #     - ./data:/data
-  #     - ./app/download:/download
+  #     - ../../app/db/radarr4k/config:/config
+  #     - ../../data:/data
+  #     - ../../app/download:/download
   #   ports:
   #     - 7979:7979
   #   restart: unless-stopped
@@ -110,13 +110,13 @@ services:
       - PGID=999
       - TZ=Europe/Berlin
     volumes:
-      - ./app/db/lidarr/config:/config
-      - ./app/db/lidarr/custom-services.d:/custom-services.d
-      - ./app/db/lidarr/custom-cont-init.d:/custom-cont-init.d
-      - ./data:/data:ro
-      - ./app/download:/download
-      - ./data/media/music-videos:/music-videos
-      - ./data/media/music-lidarr-extended:/downloads-lidarr-extended
+      - ../../app/db/lidarr/config:/config
+      - ../../app/db/lidarr/custom-services.d:/custom-services.d
+      - ../../app/db/lidarr/custom-cont-init.d:/custom-cont-init.d
+      - ../../data:/data:ro
+      - ../../app/download:/download
+      - ../../data/media/music-videos:/music-videos
+      - ../../data/media/music-lidarr-extended:/downloads-lidarr-extended
     ports:
       - 8686:8686
     restart: unless-stopped
@@ -129,9 +129,9 @@ services:
       - PGID=999
       - TZ=Europe/Berlin
     volumes:
-      - ./app/db/bazarr/config:/config
-      - ./app/db/bazarr/subcleaner:/subcleaner
-      - ./data:/data:ro
+      - ../../app/db/bazarr/config:/config
+      - ../../app/db/bazarr/subcleaner:/subcleaner
+      - ../../data:/data:ro
     ports:
       - 6767:6767
     restart: unless-stopped
@@ -144,9 +144,9 @@ services:
   #     - PGID=999
   #     - TZ=Europe/Berlin
   #   volumes:
-  #     - ./app/db/bazarr4k/config:/config
-  #     - ./app/db/bazarr4k/subcleaner:/subcleaner
-  #     - ./data:/data
+  #     - ../../app/db/bazarr4k/config:/config
+  #     - ../../app/db/bazarr4k/subcleaner:/subcleaner
+  #     - ../../data:/data
   #   ports:
   #     - 6868:6868
   #   restart: unless-stopped
@@ -172,7 +172,7 @@ services:
   #   environment:
   #     - TZ=Europe/Berlin
   #   volumes:
-  #     - ./app/db/autobrr/config:/config
+  #     - ../../app/db/autobrr/config:/config
   #   network_mode: "service:gluetun"
   #   depends_on:
   #     - gluetun
@@ -182,7 +182,7 @@ services:
   #   image: ghcr.io/thelounge/thelounge:latest
   #   restart: unless-stopped
   #   volumes:
-  #     - ./app/db/lounge:/var/opt/thelounge
+  #     - ../../app/db/lounge:/var/opt/thelounge
   #   network_mode: "service:gluetun"
   #   depends_on:
   #     - gluetun
@@ -195,7 +195,7 @@ services:
   #     - PGID=999
   #     - TZ=Europe/Berlin
   #   volumes:
-  #     - ./app/db/tautulli/data:/config
+  #     - ../../app/db/tautulli/data:/config
   #   ports:
   #     - 8181:8181
   #   restart: unless-stopped
@@ -207,11 +207,11 @@ services:
   #     - KOMETA_CONFIG=/config/config.yml
   #     - KOMETA_TIMES=10:00
   #   volumes:
-  #     - ./app/db/kometa:/config
-  #     - ./kometa/r:/r
-  #     - ./kometa/rc:/rc
-  #     - ./kometa/rc:/rf
-  #     - ./kometa/ov:/ov
+  #     - ../../app/db/kometa:/config
+  #     - ../../kometa/r:/r
+  #     - ../../kometa/rc:/rc
+  #     - ../../kometa/rc:/rf
+  #     - ../../kometa/ov:/ov
   #   restart: unless-stopped
 
   recyclarr:
@@ -221,7 +221,7 @@ services:
       - TZ=Europe/Berlin
     user: 999:999
     volumes:
-      - ./app/db/recyclarr:/config
+      - ../../app/db/recyclarr:/config
 
   huntarr:
     image: huntarr/huntarr:latest
@@ -229,7 +229,7 @@ services:
     environment:
       - TZ=Europe/Berlin
     volumes:
-      - ./app/db/huntarr:/config
+      - ../../app/db/huntarr:/config
     ports:
       - 9705:9705
     restart: unless-stopped
@@ -264,7 +264,7 @@ services:
       - FIREWALL_OUTBOUND_SUBNETS=192.168.178.0/24
       - HTTP_CONTROL_SERVER_ADDRESS=:8005
     volumes:
-      - ./app/db/gluetun-qbt:/gluetun
+      - ../../app/db/gluetun-qbt:/gluetun
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
@@ -289,8 +289,8 @@ services:
       - GSP_GTN_ADDR=http://localhost:8005
       - GSP_GTN_API_KEY=keyy
     volumes:
-      - ./app/db/qbittorrent:/config
-      - ./transcode/download:/download
+      - ../../app/db/qbittorrent:/config
+      - ../../transcode/download:/download
     network_mode: "service:gluetun-qbt"
     depends_on:
       - gluetun-qbt
@@ -304,8 +304,8 @@ services:
       - PGID=999
       - TZ=Europe/Berlin
     volumes:
-      - ./app/db/sabnzbd:/config
-      - ./app/download:/download
+      - ../../app/db/sabnzbd:/config
+      - ../../app/download:/download
     ports:
       - 8085:8085
     restart: unless-stopped
@@ -334,8 +334,8 @@ services:
       - UN_LIDARR_0_API_KEY=keyy
       - UN_LIDARR_0_PROTOCOLS=torrent,usenet
     volumes:
-      - ./app/download:/download
-      - ./app/db/unpackerr/logs:/logs
+      - ../../app/download:/download
+      - ../../app/db/unpackerr/logs:/logs
     restart: unless-stopped
 
   tdarr:
@@ -353,12 +353,12 @@ services:
       - internalNode=true
       - nodeName=server
     volumes:
-      - ./app/db/tdarr/server:/app/server
-      - ./app/db/tdarr/configs:/app/configs
-      - ./app/db/tdarr/logs:/app/logs
-      - ./app/db/tdarr/transcode:/temp
-      - ./data/media:/media:ro
-      - ./data/user/Download:/download
+      - ../../app/db/tdarr/server:/app/server
+      - ../../app/db/tdarr/configs:/app/configs
+      - ../../app/db/tdarr/logs:/app/logs
+      - ../../app/db/tdarr/transcode:/temp
+      - ../../data/media:/media:ro
+      - ../../data/user/Download:/download
     ports:
       - 8265:8265 # webUI port
       - 8266:8266 # server port
@@ -374,8 +374,8 @@ services:
     container_name: maintainerr
     user: 999:999
     volumes:
-      - ./app/db/maintainerr:/opt/data
-      - ./data/media:/media:ro
+      - ../../app/db/maintainerr:/opt/data
+      - ../../data/media:/media:ro
     environment:
       - TZ=Europe/Berlin
     ports:
@@ -388,7 +388,7 @@ services:
     ports:
       - 9393:80
     volumes:
-      - ./app/db/organizr:/config
+      - ../../app/db/organizr:/config
     environment:
       - PUID=999
       - PGID=999
@@ -403,8 +403,8 @@ services:
     ports:
       - 3001:3000
     volumes:
-      - ./app/db/homepage:/app/config
+      - ../../app/db/homepage:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro # (optional) For docker integrations
-      - ./app/download:/download:ro
-      - ./data/media:/data/media:ro
-      - ./transcode:/transcode:ro
+      - ../../app/download:/download:ro
+      - ../../data/media:/data/media:ro
+      - ../../transcode:/transcode:ro
