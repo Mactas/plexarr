@@ -5,17 +5,17 @@ services:
     cap_add:
       - NET_ADMIN
     volumes:
-      - /mnt/app/db/gluetun:/gluetun
+      - ./app/db/gluetun:/gluetun
     devices:
       - /dev/net/tun:/dev/net/tun
     environment:
-      - VPN_SERVICE_PROVIDER=private internet access
-      - SERVER_REGIONS=SOME_REGION
+      - VPN_SERVICE_PROVIDER=nordvpn
+      - VPN_TYPE=wireguard
+      - SERVER_COUNTRIES=Switzerland
       - SHADOWSOCKS=on
       - HTTPPROXY=on
-      - OPENVPN_USER=user
-      - OPENVPN_PASSWORD=pass
-      - FIREWALL_OUTBOUND_SUBNETS=1.1.1.1/1
+      - WIREGUARD_PRIVATE_KEY=key
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.178.0/24
       - HTTP_CONTROL_SERVER_ADDRESS=:8011
     ports:
       - 8888:8888/tcp # HTTP
@@ -34,9 +34,9 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     volumes:
-      - /mnt/app/db/prowlarr:/config
+      - ./app/db/prowlarr:/config
     network_mode: "service:gluetun"
     restart: unless-stopped
     depends_on:
@@ -49,28 +49,28 @@ services:
       - PUID=999
       - PGID=999
     volumes:
-      - /mnt/app/db/sonarr/config:/config
-      - /mnt/app/db/sonarr/custom-cont-init.d:/custom-cont-init.d
-      - /mnt/app/db/sonarr/custom-services.d:/custom-services.d
-      - /mnt/data:/data
-      - /mnt/app/download:/download
+      - ./app/db/sonarr/config:/config
+      - ./app/db/sonarr/custom-cont-init.d:/custom-cont-init.d
+      - ./app/db/sonarr/custom-services.d:/custom-services.d
+      - ./data:/data:ro
+      - ./app/download:/download
     ports:
       - 8989:8989
     restart: unless-stopped
 
-  sonarr4k:
-    image: lscr.io/linuxserver/sonarr:latest
-    container_name: sonarr4k
-    environment:
-      - PUID=999
-      - PGID=999
-    volumes:
-      - /mnt/app/db/sonarr4k/config:/config
-      - /mnt/data:/data
-      - /mnt/app/download:/download
-    ports:
-      - 9090:9090
-    restart: unless-stopped
+  # sonarr4k:
+  #   image: lscr.io/linuxserver/sonarr:latest
+  #   container_name: sonarr4k
+  #   environment:
+  #     - PUID=999
+  #     - PGID=999
+  #   volumes:
+  #     - ./app/db/sonarr4k/config:/config
+  #     - ./data:/data
+  #     - ./app/download:/download
+  #   ports:
+  #     - 9090:9090
+  #   restart: unless-stopped
 
   radarr:
     image: lscr.io/linuxserver/radarr:develop
@@ -79,28 +79,28 @@ services:
       - PUID=999
       - PGID=999
     volumes:
-      - /mnt/app/db/radarr/config:/config
-      - /mnt/app/db/radarr/custom-cont-init.d:/custom-cont-init.d
-      - /mnt/app/db/radarr/custom-services.d:/custom-services.d
-      - /mnt/data:/data
-      - /mnt/app/download:/download
+      - ./app/db/radarr/config:/config
+      - ./app/db/radarr/custom-cont-init.d:/custom-cont-init.d
+      - ./app/db/radarr/custom-services.d:/custom-services.d
+      - ./data:/data:ro
+      - ./app/download:/download
     ports:
       - 7878:7878
     restart: unless-stopped
 
-  radarr4k:
-    image: lscr.io/linuxserver/radarr:develop
-    container_name: radarr4k
-    environment:
-      - PUID=999
-      - PGID=999
-    volumes:
-      - /mnt/app/db/radarr4k/config:/config
-      - /mnt/data:/data
-      - /mnt/app/download:/download
-    ports:
-      - 7979:7979
-    restart: unless-stopped
+  # radarr4k:
+  #   image: lscr.io/linuxserver/radarr:develop
+  #   container_name: radarr4k
+  #   environment:
+  #     - PUID=999
+  #     - PGID=999
+  #   volumes:
+  #     - ./app/db/radarr4k/config:/config
+  #     - ./data:/data
+  #     - ./app/download:/download
+  #   ports:
+  #     - 7979:7979
+  #   restart: unless-stopped
 
   lidarr:
     image: lscr.io/linuxserver/lidarr:develop
@@ -108,15 +108,15 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     volumes:
-      - /mnt/app/db/lidarr/config:/config
-      - /mnt/app/db/lidarr/custom-services.d:/custom-services.d
-      - /mnt/app/db/lidarr/custom-cont-init.d:/custom-cont-init.d
-      - /mnt/data:/data
-      - /mnt/app/download:/download
-      - /mnt/data/media/music-videos:/music-videos
-      - /mnt/data/media/music-lidarr-extended:/downloads-lidarr-extended
+      - ./app/db/lidarr/config:/config
+      - ./app/db/lidarr/custom-services.d:/custom-services.d
+      - ./app/db/lidarr/custom-cont-init.d:/custom-cont-init.d
+      - ./data:/data:ro
+      - ./app/download:/download
+      - ./data/media/music-videos:/music-videos
+      - ./data/media/music-lidarr-extended:/downloads-lidarr-extended
     ports:
       - 8686:8686
     restart: unless-stopped
@@ -127,29 +127,29 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     volumes:
-      - /mnt/app/db/bazarr/config:/config
-      - /mnt/app/db/bazarr/subcleaner:/subcleaner
-      - /mnt/data:/data
+      - ./app/db/bazarr/config:/config
+      - ./app/db/bazarr/subcleaner:/subcleaner
+      - ./data:/data:ro
     ports:
       - 6767:6767
     restart: unless-stopped
 
-  bazarr4k:
-    image: lscr.io/linuxserver/bazarr:latest
-    container_name: bazarr4k
-    environment:
-      - PUID=999
-      - PGID=999
-      - TZ=Some/Region
-    volumes:
-      - /mnt/app/db/bazarr4k/config:/config
-      - /mnt/app/db/bazarr4k/subcleaner:/subcleaner
-      - /mnt/data:/data
-    ports:
-      - 6868:6868
-    restart: unless-stopped
+  # bazarr4k:
+  #   image: lscr.io/linuxserver/bazarr:latest
+  #   container_name: bazarr4k
+  #   environment:
+  #     - PUID=999
+  #     - PGID=999
+  #     - TZ=Europe/Berlin
+  #   volumes:
+  #     - ./app/db/bazarr4k/config:/config
+  #     - ./app/db/bazarr4k/subcleaner:/subcleaner
+  #     - ./data:/data
+  #   ports:
+  #     - 6868:6868
+  #   restart: unless-stopped
 
   whisper:
     image: onerahmet/openai-whisper-asr-webservice:latest
@@ -164,72 +164,72 @@ services:
       - 9001:9000
     restart: unless-stopped
 
-  autobrr:
-    container_name: autobrr
-    image: ghcr.io/autobrr/autobrr:latest
-    restart: unless-stopped
-    user: 999:999
-    environment:
-      - TZ=Some/Region
-    volumes:
-      - /mnt/app/db/autobrr/config:/config
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
+  # autobrr:
+  #   container_name: autobrr
+  #   image: ghcr.io/autobrr/autobrr:latest
+  #   restart: unless-stopped
+  #   user: 999:999
+  #   environment:
+  #     - TZ=Europe/Berlin
+  #   volumes:
+  #     - ./app/db/autobrr/config:/config
+  #   network_mode: "service:gluetun"
+  #   depends_on:
+  #     - gluetun
 
-  lounge:
-    container_name: lounge
-    image: ghcr.io/thelounge/thelounge:latest
-    restart: unless-stopped
-    volumes:
-      - /mnt/app/db/lounge:/var/opt/thelounge
-    network_mode: "service:gluetun"
-    depends_on:
-      - gluetun
+  # lounge:
+  #   container_name: lounge
+  #   image: ghcr.io/thelounge/thelounge:latest
+  #   restart: unless-stopped
+  #   volumes:
+  #     - ./app/db/lounge:/var/opt/thelounge
+  #   network_mode: "service:gluetun"
+  #   depends_on:
+  #     - gluetun
 
-  tautulli:
-    image: tautulli/tautulli:latest
-    container_name: tautulli
-    environment:
-      - PUID=999
-      - PGID=999
-      - TZ=Some/Region
-    volumes:
-      - /mnt/app/db/tautulli/data:/config
-    ports:
-      - 8181:8181
-    restart: unless-stopped
+  # tautulli:
+  #   image: tautulli/tautulli:latest
+  #   container_name: tautulli
+  #   environment:
+  #     - PUID=999
+  #     - PGID=999
+  #     - TZ=Europe/Berlin
+  #   volumes:
+  #     - ./app/db/tautulli/data:/config
+  #   ports:
+  #     - 8181:8181
+  #   restart: unless-stopped
 
-  kometa:
-    image: kometateam/kometa:latest
-    container_name: kometa
-    environment:
-      - KOMETA_CONFIG=/config/config.yml
-      - KOMETA_TIMES=10:00
-    volumes:
-      - /mnt/app/db/kometa:/config
-      - ./kometa/r:/r
-      - ./kometa/rc:/rc
-      - ./kometa/rc:/rf
-      - ./kometa/ov:/ov
-    restart: unless-stopped
+  # kometa:
+  #   image: kometateam/kometa:latest
+  #   container_name: kometa
+  #   environment:
+  #     - KOMETA_CONFIG=/config/config.yml
+  #     - KOMETA_TIMES=10:00
+  #   volumes:
+  #     - ./app/db/kometa:/config
+  #     - ./kometa/r:/r
+  #     - ./kometa/rc:/rc
+  #     - ./kometa/rc:/rf
+  #     - ./kometa/ov:/ov
+  #   restart: unless-stopped
 
   recyclarr:
     image: ghcr.io/recyclarr/recyclarr:latest
     container_name: recyclarr
     environment:
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     user: 999:999
     volumes:
-      - /mnt/app/db/recyclarr:/config
+      - ./app/db/recyclarr:/config
 
   huntarr:
     image: huntarr/huntarr:latest
     container_name: huntarr
     environment:
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     volumes:
-      - /mnt/app/db/huntarr:/config
+      - ./app/db/huntarr:/config
     ports:
       - 9705:9705
     restart: unless-stopped
@@ -241,7 +241,7 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
       - LOG_LEVEL=info
       - LOG_HTML=false
       - CAPTCHA_SOLVER=none
@@ -255,16 +255,16 @@ services:
     container_name: gluetun-qbt
     environment:
       - VPN_PORT_FORWARDING=on
-      - VPN_SERVICE_PROVIDER=private internet access
-      - SERVER_REGIONS=SOME_REGION
+      - VPN_SERVICE_PROVIDER=nordvpn
+      - VPN_TYPE=wireguard
+      - SERVER_COUNTRIES=Switzerland
       - SHADOWSOCKS=on
       - HTTPPROXY=on
-      - OPENVPN_USER=user
-      - OPENVPN_PASSWORD=pass
-      - FIREWALL_OUTBOUND_SUBNETS=1.1.1.1/1
+      - WIREGUARD_PRIVATE_KEY=
+      - FIREWALL_OUTBOUND_SUBNETS=192.168.178.0/24
       - HTTP_CONTROL_SERVER_ADDRESS=:8005
     volumes:
-      - /mnt/app/db/gluetun-qbt:/gluetun
+      - ./app/db/gluetun-qbt:/gluetun
     devices:
       - /dev/net/tun:/dev/net/tun
     ports:
@@ -282,15 +282,15 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
       - WEBUI_PORT=8081
       - DOCKER_MODS=ghcr.io/t-anc/gsp-qbittorent-gluetun-sync-port-mod:main
       - GSP_QBT_ADDR=http://localhost:8081
       - GSP_GTN_ADDR=http://localhost:8005
       - GSP_GTN_API_KEY=keyy
     volumes:
-      - /mnt/app/db/qbittorrent:/config
-      - /mnt/transcode/download:/download
+      - ./app/db/qbittorrent:/config
+      - ./transcode/download:/download
     network_mode: "service:gluetun-qbt"
     depends_on:
       - gluetun-qbt
@@ -302,10 +302,10 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     volumes:
-      - /mnt/app/db/sabnzbd:/config
-      - /mnt/app/download:/download
+      - ./app/db/sabnzbd:/config
+      - ./app/download:/download
     ports:
       - 8085:8085
     restart: unless-stopped
@@ -315,27 +315,27 @@ services:
     container_name: unpackerr
     user: 999:999
     environment:
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
       - UN_LOG_FILE=/logs/unpackerr.log
       - UN_LOG_QUEUES=20m
-      - UN_SONARR_0_URL=http://server.mylocal:8989
+      - UN_SONARR_0_URL=http://localhost:8989
       - UN_SONARR_0_API_KEY=keyy
       - UN_SONARR_0_PROTOCOLS=torrent,usenet
-      - UN_SONARR_1_URL=http://server.mylocal:9090
+      - UN_SONARR_1_URL=http://localhost:9090
       - UN_SONARR_1_API_KEY=keyy
       - UN_SONARR_1_PROTOCOLS=torrent,usenet
-      - UN_RADARR_0_URL=http://server.mylocal:7878
+      - UN_RADARR_0_URL=http://localhost:7878
       - UN_RADARR_0_API_KEY=keyy
       - UN_RADARR_0_PROTOCOLS=torrent,usenet
-      - UN_RADARR_1_URL=http://server.mylocal:7979
+      - UN_RADARR_1_URL=http://localhost:7979
       - UN_RADARR_1_API_KEY=keyy
       - UN_RADARR_1_PROTOCOLS=torrent,usenet
-      - UN_LIDARR_0_URL=http://server.mylocal:8686
+      - UN_LIDARR_0_URL=http://localhost:8686
       - UN_LIDARR_0_API_KEY=keyy
       - UN_LIDARR_0_PROTOCOLS=torrent,usenet
     volumes:
-      - /mnt/app/download:/download
-      - /mnt/app/db/unpackerr/logs:/logs
+      - ./app/download:/download
+      - ./app/db/unpackerr/logs:/logs
     restart: unless-stopped
 
   tdarr:
@@ -345,7 +345,7 @@ services:
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
       - UMASK_SET=002
       - serverIP=0.0.0.0
       - serverPort=8266
@@ -353,12 +353,12 @@ services:
       - internalNode=true
       - nodeName=server
     volumes:
-      - /mnt/app/db/tdarr/server:/app/server
-      - /mnt/app/db/tdarr/configs:/app/configs
-      - /mnt/app/db/tdarr/logs:/app/logs
-      - /mnt/app/db/tdarr/transcode:/temp
-      - /mnt/data/media:/media
-      - /mnt/data/user/Download:/download
+      - ./app/db/tdarr/server:/app/server
+      - ./app/db/tdarr/configs:/app/configs
+      - ./app/db/tdarr/logs:/app/logs
+      - ./app/db/tdarr/transcode:/temp
+      - ./data/media:/media:ro
+      - ./data/user/Download:/download
     ports:
       - 8265:8265 # webUI port
       - 8266:8266 # server port
@@ -374,10 +374,10 @@ services:
     container_name: maintainerr
     user: 999:999
     volumes:
-      - /mnt/app/db/maintainerr:/opt/data
-      - /mnt/data/media:/media
+      - ./app/db/maintainerr:/opt/data
+      - ./data/media:/media:ro
     environment:
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     ports:
       - 6246:6246
     restart: unless-stopped
@@ -388,11 +388,11 @@ services:
     ports:
       - 9393:80
     volumes:
-      - /mnt/app/db/organizr:/config
+      - ./app/db/organizr:/config
     environment:
       - PUID=999
       - PGID=999
-      - TZ=Some/Region
+      - TZ=Europe/Berlin
     restart: unless-stopped
 
   homepage:
@@ -403,8 +403,8 @@ services:
     ports:
       - 3001:3000
     volumes:
-      - /mnt/app/db/homepage:/app/config
+      - ./app/db/homepage:/app/config
       - /var/run/docker.sock:/var/run/docker.sock:ro # (optional) For docker integrations
-      - /mnt/app/download:/download:ro
-      - /mnt/data/media:/data/media:ro
-      - /mnt/transcode:/transcode:ro
+      - ./app/download:/download:ro
+      - ./data/media:/data/media:ro
+      - ./transcode:/transcode:ro
